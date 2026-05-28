@@ -1,0 +1,175 @@
+{
+  "version": "1.0",
+  "description": "NewsRader configuration file. Copy this to config.json and customize for your needs.",
+
+  "ai": {
+    "enabled": true,
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "throttle_sec": 0.0,
+    "languages": ["en", "zh"],
+    "providers": [
+      {
+        "name": "deepseek",
+        "model": "deepseek-chat"
+      },
+      {
+        "name": "openai",
+        "model": "gpt-4o-mini"
+      },
+      {
+        "name": "nvidia",
+        "model": "moonshotai/kimi-k2.6"
+      },
+      {
+        "name": "blazeai"
+      },
+      {
+        "name": "tencent_hunyuan",
+        "model": "hunyuan-turbos-latest"
+      }
+    ]
+  },
+
+  "sources": {
+    "hackernews": {
+      "enabled": true,
+      "fetch_top_stories": 20,
+      "min_score": 100
+    },
+
+    "rss": [
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net/atom/everything/",
+        "enabled": true,
+        "category": "ai-tools",
+        "fetch_limit": 1
+      },
+      {
+        "name": "量子位",
+        "url": "https://wechat2rss.xlab.app/feed/7131b577c61365cb47e81000738c10d872685908.xml",
+        "enabled": true,
+        "category": "ai-news",
+        "fetch_limit": 1
+      },
+      {
+        "name": "新智元",
+        "url": "https://wechat2rss.xlab.app/feed/ede30346413ea70dbef5d485ea5cbb95cca446e7.xml",
+        "enabled": true,
+        "category": "ai-news",
+        "fetch_limit": 1
+      }
+    ],
+
+    "reddit": {
+      "enabled": true,
+      "subreddits": [
+        {
+          "subreddit": "MachineLearning",
+          "enabled": true,
+          "sort": "hot",
+          "fetch_limit": 1,
+          "min_score": 60
+        },
+        {
+          "subreddit": "LocalLLaMA",
+          "enabled": true,
+          "sort": "hot",
+          "fetch_limit": 1,
+          "min_score": 60
+        },
+        {
+          "subreddit": "netsec",
+          "enabled": true,
+          "sort": "hot",
+          "fetch_limit": 1,
+          "min_score": 50
+        }
+      ]
+    },
+
+    "github": {
+      "enabled": true,
+      "sources": [
+        {
+          "type": "repo_releases",
+          "owner": "vllm-project",
+          "repo": "vllm",
+          "enabled": true
+        },
+        {
+          "type": "user_events",
+          "username": "karpathy",
+          "enabled": true
+        }
+      ]
+    }
+  },
+
+  "filtering": {
+    "ai_score_threshold": 7.0,
+    "time_window_hours": 24,
+    "max_items_per_source": 1,
+    "max_items_for_ai": 2,
+    "final_item_count": 5
+  },
+
+  "output": {
+    "language": "bilingual",
+    "output_dir": "./data/output",
+    "markdown": {
+      "enabled": true
+    },
+    "html": {
+      "enabled": true
+    },
+    "rss": {
+      "enabled": true,
+      "title": "NewsRader - Daily Tech News",
+      "link": "https://example.com",
+      "description": "Daily curated tech news powered by AI"
+    }
+  },
+
+  "notifications": {
+    "email": {
+      "enabled": false,
+      "smtp_server": "smtp.qq.com",
+      "smtp_port": 465,
+      "sender_email": "your-email@qq.com",
+      "auth_code_env": "EMAIL_AUTH_CODE",
+      "recipients": ["recipient@example.com"],
+      "use_ssl": true,
+      "attach_reports": false
+    },
+
+    "webhooks": {
+      "feishu": {
+        "enabled": false,
+        "url_env": "FEISHU_WEBHOOK_URL",
+        "secret_env": "FEISHU_SECRET",
+        "platform": "feishu"
+      },
+
+      "dingtalk": {
+        "enabled": false,
+        "url_env": "DINGTALK_WEBHOOK_URL",
+        "secret_env": "DINGTALK_SECRET",
+        "platform": "dingtalk"
+      },
+
+      "discord": {
+        "enabled": false,
+        "url_env": "DISCORD_WEBHOOK_URL",
+        "platform": "discord"
+      },
+
+      "slack": {
+        "enabled": false,
+        "url_env": "SLACK_WEBHOOK_URL",
+        "platform": "slack"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  newsrader:
+    build: .
+    container_name: newsrader
+    volumes:
+      - ./data:/app/data
+      - ./data/output:/app/data/output
+      - ./config.json:/app/config.json:ro
+      - ./.env:/app/.env:ro
+    env_file:
+      - .env
+    environment:
+      - TZ=UTC
+    restart: unless-stopped
+    command: python run.py --hours 24 --language bilingual

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsRader Daily Briefing - 2026-05-26</title>
+    <style>
+        :root {
+            --bg-primary: #f5f5f5;
+            --bg-secondary: white;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --border-color: #e9ecef;
+            --accent-color: #667eea;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --hover-shadow: rgba(0, 0, 0, 0.15);
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --text-primary: #eaeaea;
+            --text-secondary: #b0b0b0;
+            --border-color: #2a2a4a;
+            --accent-color: #7c8cf8;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --hover-shadow: rgba(0, 0, 0, 0.4);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px var(--shadow);
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: all 0.2s;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--shadow);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px var(--shadow);
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            margin: 0 0 10px 0;
+            color: var(--accent-color);
+            font-size: 2em;
+        }
+        
+        .item {
+            background: var(--bg-secondary);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--hover-shadow);
+        }
+        
+        .item.hidden {
+            display: none;
+        }
+        
+        .item-header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .item-title {
+            font-size: 1.5em;
+            margin: 0 0 10px 0;
+        }
+        
+        .item-title a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .item-title a:hover {
+            text-decoration: underline;
+        }
+        
+        .score {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .score-high {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .score-medium {
+            background: #ffd93d;
+            color: #333;
+        }
+        
+        .score-low {
+            background: #6bcf7f;
+            color: white;
+        }
+        
+        .meta {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+        
+        .summary {
+            background: var(--bg-primary);
+            padding: 15px;
+            border-left: 4px solid var(--accent-color);
+            margin: 15px 0;
+        }
+        
+        .tags {
+            margin-top: 15px;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: var(--border-color);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-bottom: 5px;
+            color: var(--text-primary);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-secondary);
+            border-top: 2px solid var(--border-color);
+            margin-top: 40px;
+        }
+        
+        .keyboard-hints {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px var(--shadow);
+            font-size: 0.85em;
+            z-index: 1000;
+            max-width: 250px;
+        }
+        
+        .keyboard-hints kbd {
+            background: var(--border-color);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 0 3px;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .item {
+                padding: 15px;
+            }
+            
+            .keyboard-hints {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>NewsRader Daily Briefing</h1>
+    <p><strong>Date:</strong> 2026-05-26</p>
+    <p>AI-powered news aggregation and analysis</p>
+    <div class="controls">
+        <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search news items... (Ctrl+F)">
+        <button class="btn" onclick="toggleTheme()">🌓 Toggle Theme</button>
+        <button class="btn" onclick="showAll()">Show All</button>
+    </div>
+</div>
+<div class="stats">
+    <div class="stat-card">
+        <h3>2</h3>
+        <p>Total Items</p>
+    </div>
+    <div class="stat-card">
+        <h3 style="color: #ff6b6b;">2</h3>
+        <p>High Priority (≥8)</p>
+    </div>
+    <div class="stat-card">
+        <h3 style="color: #ffd93d;">0</h3>
+        <p>Medium Priority (5-7)</p>
+    </div>
+    <div class="stat-card">
+        <h3 style="color: #6bcf7f;">0</h3>
+        <p>Low Priority (<5)</p>
+    </div>
+</div>
+<div class="items">
+<div class="item" id="item-1">
+<div class="item-header">
+<h2 class="item-title"><a href="https://www.pcgamer.com/hardware/duckduckgos-ai-free-search-saw-nearly-28-percent-more-visits-in-the-week-following-googles-insistence-that-people-love-ai-mode/" target="_blank">DuckDuckGo search saw 28% more visits after Google said people love AI mode</a></h2>
+<span class="score score-high">⭐ 10.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> hackernews | <strong>Published:</strong> 2026-05-27 16:28 | <strong>Author:</strong> HelloUsername | <strong>Comments:</strong> 73</div>
+<div class="summary"><strong>Summary (EN):</strong><br>DuckDuckGo experienced a nearly 28% increase in search visits in the week following Google's statement that users 'love' its AI-powered search mode. This surge highlights growing user interest in alternative search engines amid concerns over AI integration in mainstream platforms like Google, and suggests potential shifts in user trust and preferences. The traffic increase reflects a possible backlash or skepticism toward Google’s heavy reliance on AI in search results, even though DuckDuckGo itself does not currently offer generative AI features in its core search.</div>
+<div class="summary"><strong>Summary (中文):</strong><br>在谷歌宣称用户“喜爱”其AI搜索模式后的一周内，DuckDuckGo的搜索访问量增长了近28%。 这一增长突显出，在人们对谷歌等主流平台整合AI功能的担忧加剧之际，用户对替代搜索引擎的兴趣正在上升，也反映出用户信任和偏好的潜在转变。 流量的增长可能反映了用户对谷歌在搜索结果中过度依赖AI的抵制或怀疑情绪，尽管DuckDuckGo本身目前在其核心搜索中并未提供生成式AI功能。</div>
+<p><strong>Why Important:</strong> Fallback scoring based on platform metrics</p>
+</div>
+<div class="item" id="item-2">
+<div class="item-header">
+<h2 class="item-title"><a href="https://www.reddit.com/r/StableDiffusion/comments/1tp7e6w/invokeai_613_just_released_its_largest/" target="_blank">InvokeAI 6.13 just released, its largest community-driven release ever. Adds full support for Anima &amp; Qwen Image, support for API models (like GPT Image), support for Prompt Expansion &amp; Image To Prompt, lasso &amp; polygon tools, overhauled docs website and more</a></h2>
+<span class="score score-high">⭐ 8.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> reddit | <strong>Published:</strong> 2026-05-27 14:33 | <strong>Author:</strong> _BreakingGood_ | <strong>Comments:</strong> 46</div>
+<div class="summary"><strong>Summary (EN):</strong><br>InvokeAI 6.13 has been released, marking its largest community-driven update ever, with full support for Anima and Qwen Image, API model integration, and new canvas tools. This release is significant as it showcases the resilience of open-source AI tools in the absence of commercial backing, highlighting the ability of community volunteers to enhance complex platforms. The update includes features like API model support for services such as GPT Image, prompt expansion capabilities, and new tools like lasso and polygon, enhancing user interaction and functionality.</div>
+<div class="summary"><strong>Summary (中文):</strong><br>InvokeAI 6.13 已发布，标志着其有史以来最大的社区驱动更新，新增了对 Anima 和 Qwen Image 的全面支持、API 模型集成和新画布工具。 此次发布具有重要意义，因为它展示了开源AI工具在缺乏商业支持时的韧性，突显了社区志愿者增强复杂平台的能力。 此次更新包括对 GPT Image 等服务的 API 模型支持、提示扩展功能以及套索和多边形等新工具，增强了用户互动和功能性。</div>
+<div class="summary"><strong>What's New (EN):</strong><br>InvokeAI 6.13, the largest community-driven release, adds full support for Anima and Qwen Image, API model integration, prompt expansion, lasso and polygon tools, and an overhauled documentation site.</div>
+<div class="summary"><strong>What's New (中文):</strong><br>InvokeAI 6.13 作为最大的社区驱动版本发布，新增了对 Anima 和 Qwen Image 的全面支持、API 模型集成、提示扩展、套索和多边形工具，并彻底改版了文档网站。</div>
+<div class="summary"><strong>Why It Matters (EN):</strong><br>This release demonstrates the resilience of open-source AI tools after losing commercial backing, proving that community volunteers can sustain and enhance a complex image-generation platform with cutting-edge features like API model support and advanced canvas tools.</div>
+<div class="summary"><strong>Why It Matters (中文):</strong><br>此次发布展示了开源AI工具在失去商业支持后的韧性，证明社区志愿者能够维持并增强一个复杂的图像生成平台，加入API模型支持和高级画布工具等前沿功能。</div>
+<div class="summary"><strong>Key Details (EN):</strong><br>Full support for Anima (text-to-image, image-to-image, LoRAs, ER SDE scheduler) and Qwen Image (including reference image, regional guidance, controlnet). API model integration (e.g., GPT Image, Nano Banana) allows external service use. New prompt expansion via LLMs (Gemma, Qwen Instruct) and image-to-prompt conversion. Canvas gains lasso and polygon tools. Multi-user mode now supports private/shared boards and workflows. Website and documentation fully rebuilt.</div>
+<div class="summary"><strong>Key Details (中文):</strong><br>全面支持 Anima（文生图、图生图、LoRAs、ER SDE 调度器）和 Qwen Image（包括参考图像、区域引导、ControlNet）。API 模型集成（如 GPT Image、Nano Banana）允许使用外部服务。新增通过 LLM（Gemma、Qwen Instruct）进行提示扩展和图像转提示功能。画布新增套索和多边形工具。多用户模式现支持私有/共享面板和工作流。网站和文档完全重建。</div>
+<div class="summary"><strong>Background (EN):</strong><br>InvokeAI is an open-source image generation platform. Its commercial entity was dissolved after the team was hired by Adobe, leaving development to over 30 community volunteers. This release marks the first major update without corporate backing, focusing on expanding model support and user tools.</div>
+<div class="summary"><strong>Background (中文):</strong><br>InvokeAI 是一个开源图像生成平台。其商业实体在团队被 Adobe 收购后解散，开发工作交由 30 多名社区志愿者负责。此次发布是首次没有企业支持的重大更新，重点扩展了模型支持和用户工具。</div>
+<div class="tags"><span class="tag">#InvokeAI</span><span class="tag">#image-generation</span><span class="tag">#community-driven</span><span class="tag">#API</span><span class="tag">#open-source</span></div>
+<p><strong>Why Important:</strong> Significant community-driven advancements in image generation tools and API support enhance usability and functionality.</p>
+</div>
+</div>
+<div class="footer">
+    <p>Generated by NewsRader on 2026-05-26 17:58:52</p>
+    <p>This report was automatically generated using AI-powered analysis. 
+    Scores and summaries are provided for informational purposes.</p>
+</div>
+<div class="keyboard-hints" id="keyboardHints">
+    <strong>Keyboard Shortcuts:</strong><br>
+    <kbd>/</kbd> or <kbd>Ctrl+F</kbd> - Search<br>
+    <kbd>d</kbd> - Toggle dark mode<br>
+    <kbd>Esc</kbd> - Clear search<br>
+    <kbd>j</kbd> / <kbd>k</kbd> - Navigate items<br>
+    <kbd>Enter</kbd> - Open selected item<br>
+    <small style="color: var(--text-secondary);">Click anywhere to dismiss</small>
+</div>
+<script>
+// Theme toggle
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+}
+
+// Load saved theme
+const savedTheme = localStorage.getItem('theme') || 'light';
+document.documentElement.setAttribute('data-theme', savedTheme);
+
+// Search functionality
+const searchBox = document.getElementById('searchBox');
+const items = document.querySelectorAll('.item');
+
+searchBox.addEventListener('input', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    
+    items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (text.includes(searchTerm)) {
+            item.classList.remove('hidden');
+        } else {
+            item.classList.add('hidden');
+        }
+    });
+});
+
+function showAll() {
+    searchBox.value = '';
+    items.forEach(item => item.classList.remove('hidden'));
+}
+
+// Keyboard shortcuts
+let currentItemIndex = -1;
+
+document.addEventListener('keydown', function(e) {
+    // Focus search on / or Ctrl+F
+    if (e.key === '/' || (e.ctrlKey && e.key === 'f')) {
+        e.preventDefault();
+        searchBox.focus();
+        searchBox.select();
+    }
+    
+    // Toggle dark mode on 'd'
+    if (e.key === 'd' && document.activeElement !== searchBox) {
+        toggleTheme();
+    }
+    
+    // Clear search on Escape
+    if (e.key === 'Escape') {
+        showAll();
+        searchBox.blur();
+    }
+    
+    // Navigate with j/k
+    if (document.activeElement !== searchBox) {
+        if (e.key === 'j') {
+            e.preventDefault();
+            navigateItems(1);
+        } else if (e.key === 'k') {
+            e.preventDefault();
+            navigateItems(-1);
+        } else if (e.key === 'Enter' && currentItemIndex >= 0) {
+            const visibleItems = Array.from(items).filter(item => !item.classList.contains('hidden'));
+            if (currentItemIndex < visibleItems.length) {
+                const link = visibleItems[currentItemIndex].querySelector('.item-title a');
+                if (link) window.open(link.href, '_blank');
+            }
+        }
+    }
+});
+
+function navigateItems(direction) {
+    const visibleItems = Array.from(items).filter(item => !item.classList.contains('hidden'));
+    if (visibleItems.length === 0) return;
+    
+    currentItemIndex += direction;
+    
+    if (currentItemIndex < 0) currentItemIndex = 0;
+    if (currentItemIndex >= visibleItems.length) currentItemIndex = visibleItems.length - 1;
+    
+    // Scroll to item
+    visibleItems[currentItemIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    
+    // Highlight temporarily
+    visibleItems[currentItemIndex].style.boxShadow = '0 0 20px rgba(102, 126, 234, 0.8)';
+    setTimeout(() => {
+        visibleItems[currentItemIndex].style.boxShadow = '';
+    }, 1000);
+}
+
+// Hide keyboard hints after 5 seconds
+setTimeout(() => {
+    const hints = document.getElementById('keyboardHints');
+    if (hints) hints.style.opacity = '0.5';
+}, 5000);
+
+// Click to hide hints
+document.addEventListener('click', function() {
+    const hints = document.getElementById('keyboardHints');
+    if (hints && hints.style.opacity !== '0') {
+        hints.style.display = 'none';
+    }
+});
+</script>
+</body></html>

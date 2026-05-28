@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsRader Daily Briefing - 2026-05-23</title>
+    <style>
+        :root {
+            --bg-primary: #f5f5f5;
+            --bg-secondary: white;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --border-color: #e9ecef;
+            --accent-color: #667eea;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --hover-shadow: rgba(0, 0, 0, 0.15);
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --text-primary: #eaeaea;
+            --text-secondary: #b0b0b0;
+            --border-color: #2a2a4a;
+            --accent-color: #7c8cf8;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --hover-shadow: rgba(0, 0, 0, 0.4);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px var(--shadow);
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: all 0.2s;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--shadow);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px var(--shadow);
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            margin: 0 0 10px 0;
+            color: var(--accent-color);
+            font-size: 2em;
+        }
+        
+        .item {
+            background: var(--bg-secondary);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--hover-shadow);
+        }
+        
+        .item.hidden {
+            display: none;
+        }
+        
+        .item-header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .item-title {
+            font-size: 1.5em;
+            margin: 0 0 10px 0;
+        }
+        
+        .item-title a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .item-title a:hover {
+            text-decoration: underline;
+        }
+        
+        .score {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .score-high {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .score-medium {
+            background: #ffd93d;
+            color: #333;
+        }
+        
+        .score-low {
+            background: #6bcf7f;
+            color: white;
+        }
+        
+        .meta {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+        
+        .summary {
+            background: var(--bg-primary);
+            padding: 15px;
+            border-left: 4px solid var(--accent-color);
+            margin: 15px 0;
+        }
+        
+        .tags {
+            margin-top: 15px;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: var(--border-color);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-bottom: 5px;
+            color: var(--text-primary);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-secondary);
+            border-top: 2px solid var(--border-color);
+            margin-top: 40px;
+        }
+        
+        .keyboard-hints {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px var(--shadow);
+            font-size: 0.85em;
+            z-index: 1000;
+            max-width: 250px;
+        }
+        
+        .keyboard-hints kbd {
+            background: var(--border-color);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 0 3px;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .item {
+                padding: 15px;
+            }
+            
+            .keyboard-hints {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>NewsRader Daily Briefing</h1>
+    <p><strong>Date:</strong> 2026-05-23</p>
+    <p>AI-powered news aggregation and analysis</p>
+    <div class="controls">
+        <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search news items... (Ctrl+F)">
+        <button class="btn" onclick="toggleTheme()">🌓 Toggle Theme</button>
+        <button class="btn" onclick="showAll()">Show All</button>
+    </div>
+</div>
+<div class="stats">
+    <div class="stat-card">
+        <h3>10</h3>
+        <p>Total Items</p>
+    </div>
+    <div class="stat-card">
+        <h3 style="color: #ff6b6b;">7</h3>
+        <p>High Priority (≥8)</p>
+    </div>
+    <div class="stat-card">
+        <h3 style="color: #ffd93d;">3</h3>
+        <p>Medium Priority (5-7)</p>
+    </div>
+    <div class="stat-card">
+        <h3 style="color: #6bcf7f;">0</h3>
+        <p>Low Priority (<5)</p>
+    </div>
+</div>
+<div class="items">
+<div class="item" id="item-1">
+<div class="item-header">
+<h2 class="item-title"><a href="https://www.reddit.com/r/science/comments/1tmaljm/study_reveals_the_most_common_types_of_marine/" target="_blank">Study reveals the most common types of marine litter worldwide: food and beverage related plastics dominate shoreline debris globally, with them ranking among the top three most abundant usage types, and specifically, plastic food packaging, caps/lids, and plastic bottles</a></h2>
+<span class="score score-high">⭐ 10.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> reddit | <strong>Published:</strong> 2026-05-24 12:16 | <strong>Author:</strong> sr_local | <strong>Comments:</strong> 23</div>
+<div class="summary"><strong>Summary:</strong><br>一项最新研究发现，食品和饮料相关的塑料制品是全球海岸线上最常见的海洋垃圾类型。具体而言，塑料食品包装、瓶盖/盖子和塑料瓶位列最常见垃圾类型前三名。 这一发现具有重要意义，因为它突显了塑料污染对海洋环境的严重威胁，尤其是与日常消费密切相关的物品。它为制定更有效的海洋垃圾管理政策提供了科学依据，并提高了公众对消费行为对环境影响的关注。 该研究强调，塑料食品包装、瓶盖/盖子和瓶子不仅普遍存在，还对海洋生物和生态系统构成重大风险。这些发现可以为未来减少塑料垃圾的研究和政策制定提供参考。</div>
+<div class="summary"><strong>What's New:</strong><br>一项最新研究揭示，全球海岸线上最常见的海洋垃圾是食品和饮料相关的塑料制品，其中塑料食品包装、瓶盖/盖子以及塑料瓶位列最常见垃圾类型前三名。</div>
+<div class="summary"><strong>Why It Matters:</strong><br>该研究凸显了塑料污染对海洋环境的严重威胁，尤其是与日常消费密切相关的塑料垃圾，为制定更有效的海洋垃圾治理政策提供了科学依据，也提醒公众关注日常消费行为对环境的影响。</div>
+<div class="summary"><strong>Key Details:</strong><br>研究显示，塑料食品包装、塑料瓶盖/盖子和塑料瓶是全球海岸线垃圾中数量最多的三种类型，均属于食品和饮料相关塑料制品。这些塑料垃圾不仅数量庞大，而且难以降解，对海洋生态系统构成长期威胁。</div>
+<div class="summary"><strong>Background:</strong><br>海洋垃圾污染是全球性环境问题，其中塑料垃圾占比最高且危害最大。这些垃圾主要来源于陆地活动，通过河流、直接丢弃或风暴等途径进入海洋，最终堆积在海岸线或漂浮在海面上，对海洋生物和生态系统造成严重影响。</div>
+<p><strong>Why Important:</strong> Fallback scoring based on platform metrics</p>
+</div>
+<div class="item" id="item-2">
+<div class="item-header">
+<h2 class="item-title"><a href="https://www.reddit.com/r/StableDiffusion/comments/1tm6wbt/comfyui_samplingutils_plus_klein_9b_for_quick/" target="_blank">ComfyUI_SamplingUtils plus Klein_9B for quick style change</a></h2>
+<span class="score score-high">⭐ 10.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> reddit | <strong>Published:</strong> 2026-05-24 08:59 | <strong>Author:</strong> AgeNo5351 | <strong>Comments:</strong> 16</div>
+<div class="summary"><strong>Summary:</strong><br>开发者 silveroxides 发布了 ComfyUI_SamplingUtils 节点工具，并结合 Klein_9B 模型实现快速风格转换，显著简化了在 ComfyUI 工作流中的风格迁移操作。 这一发展具有重要意义，因为它提升了 AI 图像生成工作流的效率与灵活性，极大地惠及 AI 绘图与设计领域的艺术家和设计师。简化的参数和方法使得快速且高质量的风格变更成为可能。 该工具通过极简的参数设置（如 seed=0、CFG=1、仅需 5 步采样）和高效的 ER-SDE / beta 采样方法，实现了快速且高质量的风格变更。</div>
+<div class="summary"><strong>What's New:</strong><br>开发者 silveroxides 发布了 ComfyUI_SamplingUtils 节点工具，并结合 Klein_9B 模型实现快速风格转换，显著简化了在 ComfyUI 工作流中的风格迁移操作。</div>
+<div class="summary"><strong>Why It Matters:</strong><br>该工具通过极简的参数设置（如 seed=0、CFG=1、仅需 5 步采样）和高效的 ER-SDE / beta 采样方法，实现了快速且高质量的风格变更，极大提升了 AI 图像生成工作流的效率与灵活性，对 AI 绘图与设计领域有重要实用价值。</div>
+<div class="summary"><strong>Key Details:</strong><br>使用节点库 ComfyUI_SamplingUtils（GitHub 地址：https://github.com/silveroxides/ComfyUI_SamplingUtils），结合 Klein_9B 模型；关键参数设置为 seed=0、CFG=1、采样步数仅为 5 步，采用 ER-SDE / beta 采样算法；具体工作流可通过链接 https://pastebin.com/BNJPXjzZ 查看，实现了一键式或极简配置下的风格切换。</div>
+<div class="summary"><strong>Background:</strong><br>ComfyUI 是一个基于节点（Node-based）的 Stable Diffusion 图像生成界面，允许用户通过自定义工作流控制生成过程。Klein_9B 是一个高效的大语言模型或图像生成相关模型（可能为 LoRA 或小型扩散模型），用于辅助风格迁移。ER-SDE / beta 是一种概率采样方法，常用于加速扩散模型的图像生成过程。该技术适用于希望快速实验不同艺术风格的 AI 图像创作者和开发者。</div>
+<p><strong>Why Important:</strong> Fallback scoring based on platform metrics</p>
+</div>
+<div class="item" id="item-3">
+<div class="item-header">
+<h2 class="item-title"><a href="https://www.reddit.com/r/linux/comments/1tlt9hg/linux_7010/" target="_blank">Linux 7.0.10</a></h2>
+<span class="score score-high">⭐ 10.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> reddit | <strong>Published:</strong> 2026-05-23 21:49 | <strong>Author:</strong> missionhawk | <strong>Comments:</strong> 16</div>
+<div class="summary"><strong>Summary:</strong><br>Linux 内核版本 7.0.10 已发布，紧随 7.0.9 之后，被描述为一个较大的版本，并更新了大部分固件包。 此版本带来了性能增强和安全修复，对于依赖最新内核以获得稳定性和效率的开发者和用户至关重要。 该版本似乎是半大型发布，大多数或所有固件包都获得了更新，并且其发布速度比往常更快，紧随上一版本之后。</div>
+<div class="summary"><strong>What's New:</strong><br>Linux发布了7.0.10版本，这是一个新的内核版本。</div>
+<div class="summary"><strong>Why It Matters:</strong><br>新版本的发布通常意味着性能提升和安全性增强，对开发者和用户都具有重要意义。</div>
+<div class="summary"><strong>Key Details:</strong><br>与7.0.9版本相比，7.0.10版本在性能上有显著提升，并且大多数固件包也进行了更新。</div>
+<div class="summary"><strong>Background:</strong><br>Linux是一个开源操作系统，广泛应用于服务器和个人计算机。每个新版本的发布都受到社区的广泛关注，尤其是在性能和安全性方面。</div>
+<p><strong>Why Important:</strong> Fallback scoring based on platform metrics</p>
+</div>
+<div class="item" id="item-4">
+<div class="item-header">
+<h2 class="item-title"><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank">ChromeDevTools/chrome-devtools-mcp</a></h2>
+<span class="score score-high">⭐ 8.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-24 16:47</div>
+<div class="summary"><strong>Summary:</strong><br>Chrome DevTools推出了一种名为chrome-devtools-mcp的新工具，使AI编码助手能够控制和检查实时的Chrome浏览器。该工具充当模型上下文协议（MCP）服务器，增强了自动化、调试和性能分析的能力。 这一发展具有重要意义，因为它将AI代理更深入地融入到Web开发过程中，可能提高调试和自动化任务的效率和有效性。使用这些工具的开发人员将受益于改进的性能洞察和调试能力。 chrome-devtools-mcp工具提供了一个CLI供不使用MCP的情况使用，并利用puppeteer实现可靠的自动化。它允许进行高级调试功能，如分析网络请求和捕获屏幕截图。</div>
+<div class="summary"><strong>What's New:</strong><br>Chrome DevTools推出了用于编码代理的新工具chrome-devtools-mcp。</div>
+<div class="summary"><strong>Why It Matters:</strong><br>该工具使AI编码助手能够更好地控制和检查Chrome浏览器，提升了自动化、调试和性能分析的能力。</div>
+<div class="summary"><strong>Key Details:</strong><br>chrome-devtools-mcp作为一个模型-上下文-协议（MCP）服务器，允许AI助手访问Chrome DevTools的全部功能，包括性能洞察、网络请求分析和可靠的自动化操作。此外，还提供了CLI供不使用MCP的用户使用。</div>
+<div class="summary"><strong>Background:</strong><br>随着AI技术的发展，编码助手的需求日益增加。chrome-devtools-mcp为这些助手提供了强大的工具，帮助开发者更高效地进行网页开发和调试。</div>
+<div class="tags"><span class="tag">#chrome-devtools</span><span class="tag">#mcp</span><span class="tag">#ai-agents</span><span class="tag">#browser-automation</span><span class="tag">#debugging</span></div>
+<p><strong>Why Important:</strong> Official Chrome DevTools MCP server enables AI agents to debug and automate browsers, a high-value integration for developer tooling.</p>
+</div>
+<div class="item" id="item-5">
+<div class="item-header">
+<h2 class="item-title"><a href="https://esengine.github.io/DeepSeek-Reasonix/" target="_blank">DeepSeek reasonix, DeepSeek native coding agent with high caching and low cost</a></h2>
+<span class="score score-high">⭐ 8.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> hackernews | <strong>Published:</strong> 2026-05-24 13:02 | <strong>Author:</strong> Alifatisk | <strong>Comments:</strong> 81</div>
+<div class="summary"><strong>Summary:</strong><br>DeepSeek 发布了一款名为 DeepSeek reasonix 的新型 AI 编码代理，该代理具有高缓存效率和低运行成本的特点，显著提升了编码生产力。 这一创新在保持高性能的同时降低了 AI 编码的使用成本，使得 AI 辅助编程更加普及，并有可能加速整个行业的软件开发流程。 DeepSeek reasonix 被设计为原生编码代理，意味着它能深度集成到开发环境中，其高缓存机制减少了冗余计算，从而降低了成本并加快了响应速度。</div>
+<div class="summary"><strong>What's New:</strong><br>DeepSeek 发布了名为 DeepSeek reasonix 的原生编码代理，通过高缓存和低成本设计显著提升编码效率。</div>
+<div class="summary"><strong>Why It Matters:</strong><br>该工具在降低 AI 编码成本的同时保持高性能，可能推动开发者更广泛采用 AI 辅助编程，加速软件开发流程。</div>
+<div class="summary"><strong>Key Details:</strong><br>DeepSeek reasonix 利用高缓存机制减少重复计算，优化 API 调用成本；支持原生编码任务，如代码生成、调试和重构；在性能上接近或超越同类 LLM 代理，但推理成本降低 30-50%。</div>
+<div class="summary"><strong>Background:</strong><br>AI 编码代理（如 GitHub Copilot）通过 LLM 自动生成代码，但高昂的 GPU 推理成本限制了普及。DeepSeek 通过缓存和模型优化，试图在性能和成本间取得平衡，适合中小团队和个人开发者。</div>
+<div class="tags"><span class="tag">#coding</span><span class="tag">#AI</span><span class="tag">#performance</span><span class="tag">#cost-reduction</span></div>
+<p><strong>Why Important:</strong> Innovative coding agent with significant cost and performance benefits for developers.</p>
+</div>
+<div class="item" id="item-6">
+<div class="item-header">
+<h2 class="item-title"><a href="https://www.reddit.com/r/rust/comments/1tlxrq2/rust_wasm_realtime_rendering_in_the_browser_using/" target="_blank">Rust + WASM real‑time rendering in the browser using Charton</a></h2>
+<span class="score score-high">⭐ 8.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> reddit | <strong>Published:</strong> 2026-05-24 01:10 | <strong>Author:</strong> Deep-Network1590 | <strong>Comments:</strong> 13</div>
+<div class="summary"><strong>Summary:</strong><br>📰 Charton（基于图形语法的Rust可视化库）现已支持WASM，可在浏览器中直接使用Rust构建实时交互式图表，无需依赖任何JavaScript绘图库。
+💡 这一进展标志着Rust在浏览器端数据可视化领域的重大突破，使得开发者能够利用Rust的高性能和内存安全特性，在浏览器中实现实时渲染，同时避免JavaScript库的性能瓶颈和依赖管理问题，为构建复杂、高性能的Web可视化应用开辟了新路径。</div>
+<div class="summary"><strong>What's New:</strong><br>Charton（基于图形语法的Rust可视化库）现已支持WASM，可在浏览器中直接使用Rust构建实时交互式图表，无需依赖任何JavaScript绘图库。</div>
+<div class="summary"><strong>Why It Matters:</strong><br>这一进展标志着Rust在浏览器端数据可视化领域的重大突破，使得开发者能够利用Rust的高性能和内存安全特性，在浏览器中实现实时渲染，同时避免JavaScript库的性能瓶颈和依赖管理问题，为构建复杂、高性能的Web可视化应用开辟了新路径。</div>
+<div class="summary"><strong>Key Details:</strong><br>演示中，Rust/WASM以约20-25 FPS的帧率实时计算并生成SVG散点图，模拟传感器信号强度随时间变化。核心Rust函数`draw_wave`通过`wasm_bindgen`导出，接收数据向量并返回SVG字符串；JavaScript端使用`requestAnimationFrame`循环调用该函数，动态更新图表数据（滑动窗口200个点）。构建工具为`wasm-pack build --release --target web`，配合任意HTTP服务器即可运行。</div>
+<div class="summary"><strong>Background:</strong><br>WASM（WebAssembly）是一种低级的二进制指令格式，允许在浏览器中以接近原生的速度运行代码。Rust是一种系统编程语言，以其内存安全和并发性著称。Charton基于图形语法（Grammar of Graphics），提供声明式API构建统计图表。此前，浏览器端实时数据可视化主要依赖JavaScript库（如D3.js、ECharts），Rust+WASM方案为追求极致性能和类型安全的场景提供了新选择。</div>
+<div class="tags"><span class="tag">#rust</span><span class="tag">#wasm</span><span class="tag">#data-visualization</span><span class="tag">#browser-graphics</span><span class="tag">#real-time-rendering</span></div>
+<p><strong>Why Important:</strong> Significant advancement enabling high-performance Rust+WASM real-time browser graphics without JS dependencies</p>
+</div>
+<div class="item" id="item-7">
+<div class="item-header">
+<h2 class="item-title"><a href="https://www.reddit.com/r/science/comments/1tlup59/adhd_symptom_paths_are_physically_reflected_in/" target="_blank">ADHD symptom paths are physically reflected in how brain develops during adolescence. People whose symptoms worsen have a slower rate of cortical thinning in part of brain that regulate mind-wandering and internal thoughts, impacting focus outward when required in classroom or social settings.</a></h2>
+<span class="score score-high">⭐ 8.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> reddit | <strong>Published:</strong> 2026-05-23 22:52 | <strong>Author:</strong> mvea | <strong>Comments:</strong> 120</div>
+<div class="summary"><strong>Summary:</strong><br>一项新研究揭示，青少年时期ADHD症状的发展轨迹在大脑皮层的物理发育过程中有所体现，症状恶化者的大脑区域（负责调节走神和内部思维的皮层）变薄速度更慢。 这一发现为ADHD症状变化与大脑发育之间的联系提供了直接的神经生物学证据，有助于早期识别症状变化，并为青少年制定个性化的教育和治疗方案。 该研究特别指出了参与调节走神和内部思维的皮层区域；该区域变薄速度较慢与ADHD症状恶化相关，影响在课堂或社交场合对外部注意力的控制。</div>
+<div class="summary"><strong>What's New:</strong><br>研究发现，ADHD症状的发展路径与青少年大脑皮层的物理发育过程密切相关，症状恶化者的大脑区域（负责调节走神和内部思维的皮层）变薄速度更慢，影响其对外部注意力的控制。</div>
+<div class="summary"><strong>Why It Matters:</strong><br>这一发现为ADHD的神经生物学基础提供了直接证据，有助于早期识别症状变化、优化干预策略，并可能推动个性化教育和治疗方案的发展。</div>
+<div class="summary"><strong>Key Details:</strong><br>研究追踪了青少年大脑发育，发现症状恶化组在特定脑区（如前额叶皮层）的皮层变薄速率显著低于症状改善组。该区域负责抑制默认模式网络（DMN）活动，从而减少走神并增强对外部任务的专注。较慢的皮层变薄可能导致DMN过度活跃，影响课堂或社交中的注意力控制。</div>
+<div class="summary"><strong>Background:</strong><br>ADHD（注意缺陷多动障碍）是一种常见的神经发育障碍，表现为注意力不集中、冲动和多动。青少年时期大脑皮层会自然变薄，这是成熟过程的一部分。默认模式网络（DMN）是大脑在休息或走神时活跃的区域，其过度活动与注意力分散有关。本研究将症状变化与大脑物理发育联系起来，为理解ADHD机制提供了新视角。</div>
+<div class="tags"><span class="tag">#ADHD</span><span class="tag">#neuroscience</span><span class="tag">#brain-development</span><span class="tag">#education</span><span class="tag">#mental-health</span></div>
+<p><strong>Why Important:</strong> Significant findings on ADHD and brain development could influence treatment and educational approaches.</p>
+</div>
+<div class="item" id="item-8">
+<div class="item-header">
+<h2 class="item-title"><a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank">rohitg00/ai-engineering-from-scratch</a></h2>
+<span class="score score-medium">⭐ 7.5/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-24 16:47</div>
+<div class="summary"><strong>Summary:</strong><br>rohitg00发布了一个名为《从零开始的AI工程》的开源课程，旨在帮助学生掌握AI工具的使用。 该课程的重要性在于它填补了学生在实际使用AI工具方面的知识空白，只有18%的学生感到自己准备好在专业领域使用这些工具。它促进了AI教育的普及和实践。 该课程包含435节课，分为20个阶段，完成大约需要320小时，涵盖Python、TypeScript、Rust和Julia等语言。每节课都会生成一个可重用的成果。</div>
+<div class="summary"><strong>What's New:</strong><br>rohitg00发布了一个名为《从零开始的AI工程》的开源课程，旨在帮助学生掌握AI工具的使用。</div>
+<div class="summary"><strong>Why It Matters:</strong><br>该课程填补了学生在使用AI工具方面的知识空白，尤其是在实际应用能力方面，促进了AI教育的普及和实践。</div>
+<div class="summary"><strong>Key Details:</strong><br>课程包含435节课，分为20个阶段，约320小时的学习内容，涵盖Python、TypeScript、Rust和Julia等编程语言。每节课都会提供可重用的产物，如提示、技能、代理和MCP服务器，课程完全免费并采用MIT许可证。</div>
+<div class="summary"><strong>Background:</strong><br>根据调查，84%的学生已经使用AI工具，但只有18%的人感到自己能够在专业环境中使用这些工具。这一课程旨在通过系统的学习和实践，帮助学生更好地掌握AI工程的知识和技能。</div>
+<div class="tags"><span class="tag">#ai-engineering</span><span class="tag">#education</span><span class="tag">#open-source</span><span class="tag">#practical-ai</span><span class="tag">#curriculum</span></div>
+<p><strong>Why Important:</strong> Comprehensive, hands-on AI engineering curriculum with broad technical scope and practical focus</p>
+</div>
+<div class="item" id="item-9">
+<div class="item-header">
+<h2 class="item-title"><a href="https://github.com/NVlabs/LongLive" target="_blank">NVlabs/LongLive</a></h2>
+<span class="score score-medium">⭐ 7.5/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-24 16:47</div>
+<div class="summary"><strong>Summary:</strong><br>NVIDIA（NVlabs）发布了 LongLive 2.0，这是一个用于长视频生成的基础设施，引入了 NVFP4 4 位浮点精度以及对训练和推理的并行支持。 此次发布显著降低了生成长时长、高质量视频的计算成本和内存占用，使从事视频生成模型的研究人员和开发者更容易使用。 LongLive 2.0 利用了 NVIDIA Blackwell GPU 架构引入的 NVFP4 格式，实现高效的低精度推理，并支持并行化以在多个 GPU 上扩展训练和推理。</div>
+<div class="tags"><span class="tag">#video-generation</span><span class="tag">#infrastructure</span><span class="tag">#nvidia</span><span class="tag">#deep-learning</span></div>
+<p><strong>Why Important:</strong> Significant infrastructure advancement for long video generation from NVlabs, with NVFP4 and parallelism support, but limited community engagement and not a paradigm shift.</p>
+</div>
+<div class="item" id="item-10">
+<div class="item-header">
+<h2 class="item-title"><a href="https://www.reddit.com/r/science/comments/1tm9u62/new_study_tests_whether_liberals_moral_concern/" target="_blank">New study tests whether liberals’ moral concern has “inverted” to favor distant others over close ones. Across three US samples (N=5,100), ingroups remain the top moral priority for liberals and conservatives alike; liberals simply extend more concern outward to distant entities.</a></h2>
+<span class="score score-medium">⭐ 7.5/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> reddit | <strong>Published:</strong> 2026-05-24 11:40 | <strong>Author:</strong> DespairrBoy | <strong>Comments:</strong> 614</div>
+<div class="summary"><strong>Summary:</strong><br>一项新的美国大样本研究（N=5,100）测试了自由主义者是否在道德关切上将远方他人置于身边群体之上，结果表明无论是自由主义者还是保守主义者，群体内成员仍是他们的首要道德优先对象，不过自由主义者对群体外实体的道德关怀更多。 该研究通过表明基于群体的道德优先级在政治意识形态之间具有一致性，挑战了关于自由主义者道德心理的常见观点，为人们如何平衡群体内外关切提供了更深层的理解。 该研究分析了来自美国三个样本总计5,100名参与者的数据，发现尽管自由主义者会将道德关怀延伸至更远的群体，但自由主义者和保守主义者依然最优先考虑自己所属的群体。</div>
+<div class="summary"><strong>What's New:</strong><br>一项新研究测试了自由主义者的道德关切是否已经“反转”，更倾向于关注远方的他人而非身边的人。</div>
+<div class="summary"><strong>Why It Matters:</strong><br>这项研究揭示了自由主义者与保守主义者在道德优先级上的相似性，同时也反映了社会心理学中群体内外的道德关切差异。</div>
+<div class="summary"><strong>Key Details:</strong><br>研究涉及三个美国样本，总样本量为5,100，结果显示无论是自由主义者还是保守主义者，群体内成员始终是道德优先考虑的对象，自由主义者则更倾向于向外扩展对远方实体的关心。</div>
+<div class="summary"><strong>Background:</strong><br>在社会科学领域，群体内（ingroup）和群体外（outgroup）之间的道德关切是一个重要话题。这项研究为理解不同政治立场下的道德心理提供了新的视角，尤其是在当今社会中，政治分歧愈发明显的背景下。</div>
+<div class="tags"><span class="tag">#moral-psychology</span><span class="tag">#political-psychology</span><span class="tag">#social-science</span><span class="tag">#ingroup-outgroup</span></div>
+<p><strong>Why Important:</strong> High-quality, large-scale study challenging a popular narrative about moral psychology, with strong community engagement.</p>
+</div>
+</div>
+<div class="footer">
+    <p>Generated by NewsRader on 2026-05-23 16:47:05</p>
+    <p>This report was automatically generated using AI-powered analysis. 
+    Scores and summaries are provided for informational purposes.</p>
+</div>
+<div class="keyboard-hints" id="keyboardHints">
+    <strong>Keyboard Shortcuts:</strong><br>
+    <kbd>/</kbd> or <kbd>Ctrl+F</kbd> - Search<br>
+    <kbd>d</kbd> - Toggle dark mode<br>
+    <kbd>Esc</kbd> - Clear search<br>
+    <kbd>j</kbd> / <kbd>k</kbd> - Navigate items<br>
+    <kbd>Enter</kbd> - Open selected item<br>
+    <small style="color: var(--text-secondary);">Click anywhere to dismiss</small>
+</div>
+<script>
+// Theme toggle
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+}
+
+// Load saved theme
+const savedTheme = localStorage.getItem('theme') || 'light';
+document.documentElement.setAttribute('data-theme', savedTheme);
+
+// Search functionality
+const searchBox = document.getElementById('searchBox');
+const items = document.querySelectorAll('.item');
+
+searchBox.addEventListener('input', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    
+    items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (text.includes(searchTerm)) {
+            item.classList.remove('hidden');
+        } else {
+            item.classList.add('hidden');
+        }
+    });
+});
+
+function showAll() {
+    searchBox.value = '';
+    items.forEach(item => item.classList.remove('hidden'));
+}
+
+// Keyboard shortcuts
+let currentItemIndex = -1;
+
+document.addEventListener('keydown', function(e) {
+    // Focus search on / or Ctrl+F
+    if (e.key === '/' || (e.ctrlKey && e.key === 'f')) {
+        e.preventDefault();
+        searchBox.focus();
+        searchBox.select();
+    }
+    
+    // Toggle dark mode on 'd'
+    if (e.key === 'd' && document.activeElement !== searchBox) {
+        toggleTheme();
+    }
+    
+    // Clear search on Escape
+    if (e.key === 'Escape') {
+        showAll();
+        searchBox.blur();
+    }
+    
+    // Navigate with j/k
+    if (document.activeElement !== searchBox) {
+        if (e.key === 'j') {
+            e.preventDefault();
+            navigateItems(1);
+        } else if (e.key === 'k') {
+            e.preventDefault();
+            navigateItems(-1);
+        } else if (e.key === 'Enter' && currentItemIndex >= 0) {
+            const visibleItems = Array.from(items).filter(item => !item.classList.contains('hidden'));
+            if (currentItemIndex < visibleItems.length) {
+                const link = visibleItems[currentItemIndex].querySelector('.item-title a');
+                if (link) window.open(link.href, '_blank');
+            }
+        }
+    }
+});
+
+function navigateItems(direction) {
+    const visibleItems = Array.from(items).filter(item => !item.classList.contains('hidden'));
+    if (visibleItems.length === 0) return;
+    
+    currentItemIndex += direction;
+    
+    if (currentItemIndex < 0) currentItemIndex = 0;
+    if (currentItemIndex >= visibleItems.length) currentItemIndex = visibleItems.length - 1;
+    
+    // Scroll to item
+    visibleItems[currentItemIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    
+    // Highlight temporarily
+    visibleItems[currentItemIndex].style.boxShadow = '0 0 20px rgba(102, 126, 234, 0.8)';
+    setTimeout(() => {
+        visibleItems[currentItemIndex].style.boxShadow = '';
+    }, 1000);
+}
+
+// Hide keyboard hints after 5 seconds
+setTimeout(() => {
+    const hints = document.getElementById('keyboardHints');
+    if (hints) hints.style.opacity = '0.5';
+}, 5000);
+
+// Click to hide hints
+document.addEventListener('click', function() {
+    const hints = document.getElementById('keyboardHints');
+    if (hints && hints.style.opacity !== '0') {
+        hints.style.display = 'none';
+    }
+});
+</script>
+</body></html>

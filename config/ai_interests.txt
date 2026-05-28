@@ -1,0 +1,19 @@
+# AI Interest Description
+# 
+# Describe your interests in natural language.
+# The AI will automatically extract relevant topic tags and classify news accordingly.
+#
+# Examples:
+# - "I'm interested in artificial intelligence, machine learning, and large language models"
+# - "Follow tech industry news, especially Apple, Google, and Microsoft"
+# - "Cryptocurrency markets, Bitcoin, Ethereum, and DeFi protocols"
+# - "Climate change, renewable energy, and environmental policy"
+#
+# You can be as specific or general as you want.
+# Multiple lines are supported for complex interests.
+
+I want to stay updated on:
+- Artificial Intelligence and Machine Learning developments
+- Technology industry news (especially AI companies)
+- Electric vehicles and autonomous driving
+- Space exploration and aerospace technology

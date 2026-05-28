@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsRader Daily Briefing - 2026-05-22</title>
+    <style>
+        :root {
+            --bg-primary: #f5f5f5;
+            --bg-secondary: white;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --border-color: #e9ecef;
+            --accent-color: #667eea;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --hover-shadow: rgba(0, 0, 0, 0.15);
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --text-primary: #eaeaea;
+            --text-secondary: #b0b0b0;
+            --border-color: #2a2a4a;
+            --accent-color: #7c8cf8;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --hover-shadow: rgba(0, 0, 0, 0.4);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px var(--shadow);
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: all 0.2s;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--shadow);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px var(--shadow);
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            margin: 0 0 10px 0;
+            color: var(--accent-color);
+            font-size: 2em;
+        }
+        
+        .item {
+            background: var(--bg-secondary);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--hover-shadow);
+        }
+        
+        .item.hidden {
+            display: none;
+        }
+        
+        .item-header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .item-title {
+            font-size: 1.5em;
+            margin: 0 0 10px 0;
+        }
+        
+        .item-title a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .item-title a:hover {
+            text-decoration: underline;
+        }
+        
+        .score {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .score-high {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .score-medium {
+            background: #ffd93d;
+            color: #333;
+        }
+        
+        .score-low {
+            background: #6bcf7f;
+            color: white;
+        }
+        
+        .meta {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+        
+        .summary {
+            background: var(--bg-primary);
+            padding: 15px;
+            border-left: 4px solid var(--accent-color);
+            margin: 15px 0;
+        }
+        
+        .tags {
+            margin-top: 15px;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: var(--border-color);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-bottom: 5px;
+            color: var(--text-primary);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-secondary);
+            border-top: 2px solid var(--border-color);
+            margin-top: 40px;
+        }
+        
+        .keyboard-hints {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px var(--shadow);
+            font-size: 0.85em;
+            z-index: 1000;
+            max-width: 250px;
+        }
+        
+        .keyboard-hints kbd {
+            background: var(--border-color);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 0 3px;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .item {
+                padding: 15px;
+            }
+            
+            .keyboard-hints {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>NewsRader Daily Briefing</h1>
+    <p><strong>Date:</strong> 2026-05-22</p>
+    <p>AI-powered news aggregation and analysis</p>
+    <div class="controls">
+        <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search news items... (Ctrl+F)">
+        <button class="btn" onclick="toggleTheme()">🌓 Toggle Theme</button>
+        <button class="btn" onclick="showAll()">Show All</button>
+    </div>
+</div>
+<div class="stats">
+    <div class="stat-card">
+        <h3>10</h3>
+        <p>Total Items</p>
+    </div>
+    <div class="stat-card">
+        <h3 style="color: #ff6b6b;">1</h3>
+        <p>High Priority (≥8)</p>
+    </div>
+    <div class="stat-card">
+        <h3 style="color: #ffd93d;">9</h3>
+        <p>Medium Priority (5-7)</p>
+    </div>
+    <div class="stat-card">
+        <h3 style="color: #6bcf7f;">0</h3>
+        <p>Low Priority (<5)</p>
+    </div>
+</div>
+<div class="items">
+<div class="item" id="item-1">
+<div class="item-header">
+<h2 class="item-title"><a href="https://www.anthropic.com/research/glasswing-initial-update" target="_blank">Project Glasswing: An Initial Update</a></h2>
+<span class="score score-high">⭐ 8.5/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-22 19:31 | <strong>Author:</strong> louiereederson</div>
+<div class="summary"><strong>Summary:</strong><br>📰 Anthropic released an initial update on Project Glasswing, a research initiative exploring interpretability and transparency in large language models.
+📰 Anthropic发布了Project Glasswing的初步更新，这是一个探索大型语言模型可解释性和透明度的研究项目。
+💡 This project aims to make AI systems more understandable and trustworthy, addressing a critical challenge in AI safety and regulation.
+💡 该项目旨在让AI系统更易于理解和信任，解决了AI安全与监管中的关键挑战。</div>
+<div class="tags"><span class="tag">#anthropic</span><span class="tag">#research</span><span class="tag">#ai</span><span class="tag">#project-glasswing</span></div>
+<p><strong>Why Important:</strong> High community engagement and Anthropic's reputation suggest a significant update on a research project, likely with technical depth and potential impact.</p>
+</div>
+<div class="item" id="item-2">
+<div class="item-header">
+<h2 class="item-title"><a href="https://horace.io/brrr_intro.html" target="_blank">Making Deep Learning Go Brrrr from First Principles</a></h2>
+<span class="score score-medium">⭐ 7.5/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-23 11:50 | <strong>Author:</strong> tosh</div>
+<div class="summary"><strong>Summary:</strong><br>📰 A new article discusses optimizing deep learning performance from first principles.
+📰 一篇新文章讨论了从基本原理优化深度学习性能。
+💡 Understanding deep learning optimization is crucial for improving model efficiency and performance in various applications.
+💡 理解深度学习优化对于提高模型在各种应用中的效率和性能至关重要。</div>
+<div class="tags"><span class="tag">#deep-learning</span><span class="tag">#performance</span><span class="tag">#optimization</span><span class="tag">#tutorial</span></div>
+<p><strong>Why Important:</strong> High-quality educational content on deep learning optimization from first principles, with strong community engagement (51 points, 24 comments).</p>
+</div>
+<div class="item" id="item-3">
+<div class="item-header">
+<h2 class="item-title"><a href="https://www.dutchnews.nl/2026/05/us-tech-firms-share-dutch-regulator-officials-names-with-senate/" target="_blank">US tech firms share Dutch regulator officials' names with Senate</a></h2>
+<span class="score score-medium">⭐ 7.5/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-23 10:57 | <strong>Author:</strong> zqna</div>
+<div class="summary"><strong>Summary:</strong><br>📰 US tech firms have disclosed the names of Dutch regulator officials to the Senate, raising concerns about privacy and data sharing.
+📰 美国科技公司向参议院披露了荷兰监管机构官员的姓名，引发了对隐私和数据共享的担忧。
+💡 This action highlights the ongoing tension between regulatory oversight and corporate transparency, as well as the implications for privacy rights.
+💡 这一举动突显了监管监督与企业透明度之间的持续紧张关系，以及对隐私权的影响。</div>
+<div class="tags"><span class="tag">#privacy</span><span class="tag">#regulation</span><span class="tag">#tech-policy</span><span class="tag">#data-sharing</span></div>
+<p><strong>Why Important:</strong> High community engagement and significant implications for tech regulation and privacy</p>
+</div>
+<div class="item" id="item-4">
+<div class="item-header">
+<h2 class="item-title"><a href="https://techcrunch.com/2026/05/22/spacex-launches-starship-v3-for-the-first-time-but-loses-booster-on-return/" target="_blank">SpaceX launches Starship V3 for the first time, but loses booster on return</a></h2>
+<span class="score score-medium">⭐ 7.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-22 22:55 | <strong>Author:</strong> Sean O'Kane</div>
+<div class="summary"><strong>Summary:</strong><br>📰 SpaceX conducted the first launch of its upgraded Starship V3, but the Super Heavy booster was lost during the return landing attempt.
+📰 SpaceX首次发射了升级版星舰V3，但超重型助推器在返回着陆尝试中丢失。
+💡 Starship V3 is critical for SpaceX's ambitious goals, including lunar missions, Mars colonization, and deploying next-generation Starlink satellites. Even a partially successful test advances the program.
+💡 星舰V3对于SpaceX的雄心壮志至关重要，包括月球任务、火星殖民以及部署下一代星链卫星。即使部分成功的测试也能推动项目进展。</div>
+<div class="tags"><span class="tag">#SpaceX</span><span class="tag">#Starship</span><span class="tag">#aerospace</span><span class="tag">#launch</span><span class="tag">#technology</span></div>
+<p><strong>Why Important:</strong> Significant development in SpaceX's Starship program, though the loss of the booster affects overall success.</p>
+</div>
+<div class="item" id="item-5">
+<div class="item-header">
+<h2 class="item-title"><a href="https://temertymedicine.utoronto.ca/news/how-decades-sleep-research-led-new-sleep-apnea-drug" target="_blank">Sleep research led to a new sleep apnea drug</a></h2>
+<span class="score score-medium">⭐ 7.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-22 22:05 | <strong>Author:</strong> colinprince</div>
+<div class="summary"><strong>Summary:</strong><br>📰 A new drug for sleep apnea has been developed as a result of decades of sleep research.
+📰 经过数十年的睡眠研究，开发出了一种新的睡眠呼吸暂停药物。
+💡 This development is crucial as sleep apnea affects millions of people worldwide, leading to serious health issues if left untreated.
+💡 这一发展至关重要，因为睡眠呼吸暂停影响全球数百万人，如果不治疗，会导致严重的健康问题。</div>
+<div class="tags"><span class="tag">#sleep-apnea</span><span class="tag">#pharmaceuticals</span><span class="tag">#medical-research</span><span class="tag">#healthcare</span></div>
+<p><strong>Why Important:</strong> Significant development in sleep medicine with potential to improve treatment for sleep apnea.</p>
+</div>
+<div class="item" id="item-6">
+<div class="item-header">
+<h2 class="item-title"><a href="https://krebsonsecurity.com/2026/05/lawmakers-demand-answers-as-cisa-tries-to-contain-data-leak/" target="_blank">CISA tries to contain data leak</a></h2>
+<span class="score score-medium">⭐ 7.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-22 16:54 | <strong>Author:</strong> speckx</div>
+<div class="summary"><strong>Summary:</strong><br>📰 CISA is working to address a significant data leak that has raised concerns among lawmakers.
+📰 CISA正在努力解决一起重大数据泄露事件，这引起了立法者的关注。
+💡 This incident highlights vulnerabilities in government cybersecurity measures and the need for accountability.
+💡 这一事件凸显了政府网络安全措施的脆弱性以及问责制的必要性。</div>
+<div class="tags"><span class="tag">#cybersecurity</span><span class="tag">#data-leak</span><span class="tag">#CISA</span><span class="tag">#government</span><span class="tag">#security</span></div>
+<p><strong>Why Important:</strong> Significant concern regarding data security and governmental response, relevant to cybersecurity community.</p>
+</div>
+<div class="item" id="item-7">
+<div class="item-header">
+<h2 class="item-title"><a href="https://davidoks.blog/p/why-japanese-companies-do-so-many" target="_blank">Why Japanese companies do so many different things</a></h2>
+<span class="score score-medium">⭐ 6.5/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-22 15:22 | <strong>Author:</strong> d0ks</div>
+<div class="summary"><strong>Summary:</strong><br>📰 The article explores the diverse business strategies of Japanese companies, highlighting their tendency to engage in multiple industries.
+📰 这篇文章探讨了日本公司的多样化商业策略，强调它们倾向于涉足多个行业。
+💡 Understanding the multifaceted approach of Japanese companies can provide insights into their resilience and adaptability in a global market.
+💡 了解日本公司的多元化策略可以为其在全球市场中的韧性和适应能力提供见解。</div>
+<div class="tags"><span class="tag">#business</span><span class="tag">#japan</span><span class="tag">#corporate-strategy</span><span class="tag">#culture</span></div>
+<p><strong>Why Important:</strong> Interesting cultural analysis with high community engagement, but not a technical breakthrough</p>
+</div>
+<div class="item" id="item-8">
+<div class="item-header">
+<h2 class="item-title"><a href="https://notesbylex.com/shipping-a-laptop-to-a-refugee-camp-in-uganda" target="_blank">Shipping a laptop to a refugee camp in Uganda</a></h2>
+<span class="score score-medium">⭐ 6.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-22 21:36 | <strong>Author:</strong> lexandstuff</div>
+<div class="summary"><strong>Summary:</strong><br>📰 A detailed account of shipping a laptop to a refugee camp in Uganda, highlighting the logistical challenges and human impact of providing technology access in remote, underserved areas.
+📰 一篇详细记录将笔记本电脑运送到乌干达难民营的文章，突出了在偏远、服务不足地区提供技术接入所面临的物流挑战和人文影响。
+💡 This story underscores the critical role of technology access in humanitarian settings, where even a single device can transform education, communication, and economic opportunities for displaced populations.
+💡 这个故事强调了在人道主义环境中技术接入的关键作用，在那里，即使一台设备也能为流离失所人群的教育、沟通和经济机会带来变革。</div>
+<div class="tags"><span class="tag">#humanitarian</span><span class="tag">#logistics</span><span class="tag">#refugees</span><span class="tag">#technology-access</span></div>
+<p><strong>Why Important:</strong> Interesting humanitarian story with community engagement, but lacks technical novelty or paradigm shift</p>
+</div>
+<div class="item" id="item-9">
+<div class="item-header">
+<h2 class="item-title"><a href="https://techcrunch.com/2026/05/23/nuclear-startup-deep-fission-says-its-going-public-again-and-i-have-questions/" target="_blank">Nuclear startup Deep Fission says it’s going public, again, and I have questions</a></h2>
+<span class="score score-medium">⭐ 5.5/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-23 14:50 | <strong>Author:</strong> Tim De Chant</div>
+<div class="summary"><strong>Summary:</strong><br>📰 Nuclear startup Deep Fission is attempting to go public via an IPO that could raise $157 million, but analysts question the viability of its story.
+📰 核能初创公司Deep Fission正试图通过IPO上市，可能筹集1.57亿美元，但分析师对其故事的可行性存疑。
+💡 This IPO attempt highlights the ongoing challenge for nuclear startups to secure public market funding amid skepticism about their technology and business models.
+💡 此次IPO尝试凸显了核能初创公司在市场对其技术和商业模式持怀疑态度的情况下，争取公开市场融资的持续挑战。</div>
+<div class="tags"><span class="tag">#nuclear-energy</span><span class="tag">#startup</span><span class="tag">#ipo</span><span class="tag">#funding</span></div>
+<p><strong>Why Important:</strong> Interesting but not urgent; nuclear startup IPO news with low community engagement and unclear technical novelty.</p>
+</div>
+<div class="item" id="item-10">
+<div class="item-header">
+<h2 class="item-title"><a href="https://twitter.com/i/status/2058064720553222567" target="_blank">Electrobun 2.0 will be decoupled from Bun due to the rust rewrite</a></h2>
+<span class="score score-medium">⭐ 5.5/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-23 11:54 | <strong>Author:</strong> bundie</div>
+<div class="summary"><strong>Summary:</strong><br>📰 Electrobun 2.0 will be decoupled from the Bun runtime due to a rewrite in Rust.
+📰 Electrobun 2.0 将因使用 Rust 重写而与 Bun 运行时解耦。
+💡 This decoupling allows Electrobun to become runtime-agnostic, potentially improving performance, stability, and broadening its use cases beyond Bun-specific environments.
+💡 这种解耦使 Electrobun 能够独立于特定运行时，可能提升性能和稳定性，并扩展其应用场景至 Bun 之外的环境。</div>
+<div class="tags"><span class="tag">#bun</span><span class="tag">#rust</span><span class="tag">#electrobun</span><span class="tag">#rewrite</span></div>
+<p><strong>Why Important:</strong> Interesting development for Bun ecosystem but niche impact; lacks technical depth and community engagement is moderate.</p>
+</div>
+</div>
+<div class="footer">
+    <p>Generated by NewsRader on 2026-05-22 15:10:25</p>
+    <p>This report was automatically generated using AI-powered analysis. 
+    Scores and summaries are provided for informational purposes.</p>
+</div>
+<div class="keyboard-hints" id="keyboardHints">
+    <strong>Keyboard Shortcuts:</strong><br>
+    <kbd>/</kbd> or <kbd>Ctrl+F</kbd> - Search<br>
+    <kbd>d</kbd> - Toggle dark mode<br>
+    <kbd>Esc</kbd> - Clear search<br>
+    <kbd>j</kbd> / <kbd>k</kbd> - Navigate items<br>
+    <kbd>Enter</kbd> - Open selected item<br>
+    <small style="color: var(--text-secondary);">Click anywhere to dismiss</small>
+</div>
+<script>
+// Theme toggle
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+}
+
+// Load saved theme
+const savedTheme = localStorage.getItem('theme') || 'light';
+document.documentElement.setAttribute('data-theme', savedTheme);
+
+// Search functionality
+const searchBox = document.getElementById('searchBox');
+const items = document.querySelectorAll('.item');
+
+searchBox.addEventListener('input', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    
+    items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (text.includes(searchTerm)) {
+            item.classList.remove('hidden');
+        } else {
+            item.classList.add('hidden');
+        }
+    });
+});
+
+function showAll() {
+    searchBox.value = '';
+    items.forEach(item => item.classList.remove('hidden'));
+}
+
+// Keyboard shortcuts
+let currentItemIndex = -1;
+
+document.addEventListener('keydown', function(e) {
+    // Focus search on / or Ctrl+F
+    if (e.key === '/' || (e.ctrlKey && e.key === 'f')) {
+        e.preventDefault();
+        searchBox.focus();
+        searchBox.select();
+    }
+    
+    // Toggle dark mode on 'd'
+    if (e.key === 'd' && document.activeElement !== searchBox) {
+        toggleTheme();
+    }
+    
+    // Clear search on Escape
+    if (e.key === 'Escape') {
+        showAll();
+        searchBox.blur();
+    }
+    
+    // Navigate with j/k
+    if (document.activeElement !== searchBox) {
+        if (e.key === 'j') {
+            e.preventDefault();
+            navigateItems(1);
+        } else if (e.key === 'k') {
+            e.preventDefault();
+            navigateItems(-1);
+        } else if (e.key === 'Enter' && currentItemIndex >= 0) {
+            const visibleItems = Array.from(items).filter(item => !item.classList.contains('hidden'));
+            if (currentItemIndex < visibleItems.length) {
+                const link = visibleItems[currentItemIndex].querySelector('.item-title a');
+                if (link) window.open(link.href, '_blank');
+            }
+        }
+    }
+});
+
+function navigateItems(direction) {
+    const visibleItems = Array.from(items).filter(item => !item.classList.contains('hidden'));
+    if (visibleItems.length === 0) return;
+    
+    currentItemIndex += direction;
+    
+    if (currentItemIndex < 0) currentItemIndex = 0;
+    if (currentItemIndex >= visibleItems.length) currentItemIndex = visibleItems.length - 1;
+    
+    // Scroll to item
+    visibleItems[currentItemIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    
+    // Highlight temporarily
+    visibleItems[currentItemIndex].style.boxShadow = '0 0 20px rgba(102, 126, 234, 0.8)';
+    setTimeout(() => {
+        visibleItems[currentItemIndex].style.boxShadow = '';
+    }, 1000);
+}
+
+// Hide keyboard hints after 5 seconds
+setTimeout(() => {
+    const hints = document.getElementById('keyboardHints');
+    if (hints) hints.style.opacity = '0.5';
+}, 5000);
+
+// Click to hide hints
+document.addEventListener('click', function() {
+    const hints = document.getElementById('keyboardHints');
+    if (hints && hints.style.opacity !== '0') {
+        hints.style.display = 'none';
+    }
+});
+</script>
+</body></html>

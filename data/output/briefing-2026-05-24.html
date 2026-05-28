@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsRader Daily Briefing - 2026-05-23</title>
+    <style>
+        :root {
+            --bg-primary: #f5f5f5;
+            --bg-secondary: white;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --border-color: #e9ecef;
+            --accent-color: #667eea;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --hover-shadow: rgba(0, 0, 0, 0.15);
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --text-primary: #eaeaea;
+            --text-secondary: #b0b0b0;
+            --border-color: #2a2a4a;
+            --accent-color: #7c8cf8;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --hover-shadow: rgba(0, 0, 0, 0.4);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px var(--shadow);
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: all 0.2s;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--shadow);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px var(--shadow);
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            margin: 0 0 10px 0;
+            color: var(--accent-color);
+            font-size: 2em;
+        }
+        
+        .item {
+            background: var(--bg-secondary);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--hover-shadow);
+        }
+        
+        .item.hidden {
+            display: none;
+        }
+        
+        .item-header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .item-title {
+            font-size: 1.5em;
+            margin: 0 0 10px 0;
+        }
+        
+        .item-title a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .item-title a:hover {
+            text-decoration: underline;
+        }
+        
+        .score {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .score-high {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .score-medium {
+            background: #ffd93d;
+            color: #333;
+        }
+        
+        .score-low {
+            background: #6bcf7f;
+            color: white;
+        }
+        
+        .meta {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+        
+        .summary {
+            background: var(--bg-primary);
+            padding: 15px;
+            border-left: 4px solid var(--accent-color);
+            margin: 15px 0;
+        }
+        
+        .tags {
+            margin-top: 15px;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: var(--border-color);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-bottom: 5px;
+            color: var(--text-primary);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-secondary);
+            border-top: 2px solid var(--border-color);
+            margin-top: 40px;
+        }
+        
+        .keyboard-hints {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px var(--shadow);
+            font-size: 0.85em;
+            z-index: 1000;
+            max-width: 250px;
+        }
+        
+        .keyboard-hints kbd {
+            background: var(--border-color);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 0 3px;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .item {
+                padding: 15px;
+            }
+            
+            .keyboard-hints {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>NewsRader Daily Briefing</h1>
+    <p><strong>Date:</strong> 2026-05-23</p>
+    <p>AI-powered news aggregation and analysis</p>
+    <div class="controls">
+        <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search news items... (Ctrl+F)">
+        <button class="btn" onclick="toggleTheme()">🌓 Toggle Theme</button>
+        <button class="btn" onclick="showAll()">Show All</button>
+    </div>
+</div>
+<div class="stats">
+    <div class="stat-card">
+        <h3>10</h3>
+        <p>Total Items</p>
+    </div>
+    <div class="stat-card">
+        <h3 style="color: #ff6b6b;">2</h3>
+        <p>High Priority (≥8)</p>
+    </div>
+    <div class="stat-card">
+        <h3 style="color: #ffd93d;">8</h3>
+        <p>Medium Priority (5-7)</p>
+    </div>
+    <div class="stat-card">
+        <h3 style="color: #6bcf7f;">0</h3>
+        <p>Low Priority (<5)</p>
+    </div>
+</div>
+<div class="items">
+<div class="item" id="item-1">
+<div class="item-header">
+<h2 class="item-title"><a href="https://fs.blog/knowledge-project-podcast/greg-brockman/" target="_blank">Greg Brockman: Inside the 72 Hours That Almost Killed OpenAI</a></h2>
+<span class="score score-high">⭐ 8.5/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> hackernews | <strong>Published:</strong> 2026-05-24 08:29 | <strong>Author:</strong> prakashqwerty | <strong>Comments:</strong> 82</div>
+<div class="summary"><strong>Summary:</strong><br>📰 Greg Brockman discusses a critical 72-hour period that nearly led to the collapse of OpenAI.
+📰 Greg Brockman讨论了一个关键的72小时，这几乎导致OpenAI的崩溃。
+💡 This situation highlights the vulnerabilities and challenges faced by organizations in the rapidly evolving AI landscape.
+💡 这一情况突显了组织在快速发展的AI领域中面临的脆弱性和挑战。</div>
+<div class="tags"><span class="tag">#openai</span><span class="tag">#ai-safety</span><span class="tag">#organizational-crisis</span><span class="tag">#greg-brockman</span></div>
+<p><strong>Why Important:</strong> High-value insider account of a critical event at a leading AI organization, with strong community engagement indicating widespread interest.</p>
+</div>
+<div class="item" id="item-2">
+<div class="item-header">
+<h2 class="item-title"><a href="https://www.ithome.com/0/954/618.htm" target="_blank">最新研究：银河系多数岩质行星构造或和地球完全不同</a></h2>
+<span class="score score-high">⭐ 8.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-24 11:19</div>
+<div class="summary"><strong>Summary:</strong><br>📰 A recent study suggests that most rocky planets in the Milky Way may have internal structures vastly different from Earth.
+📰 一项最新研究表明，银河系中大多数岩质行星的内部结构可能与地球截然不同。
+💡 This finding challenges long-held assumptions about planetary formation and structure, suggesting that Earth-like planets may be the exception rather than the rule.
+💡 这一发现挑战了长期以来关于行星形成和结构的假设，表明类地行星可能是特例而非普遍现象。</div>
+<div class="tags"><span class="tag">#astronomy</span><span class="tag">#planetary-science</span><span class="tag">#exoplanets</span><span class="tag">#research</span></div>
+<p><strong>Why Important:</strong> The research presents a significant shift in understanding the internal structures of rocky planets, challenging established theories.</p>
+</div>
+<div class="item" id="item-3">
+<div class="item-header">
+<h2 class="item-title"><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank">ChromeDevTools/chrome-devtools-mcp</a></h2>
+<span class="score score-medium">⭐ 7.5/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-24 14:43</div>
+<div class="summary"><strong>Summary:</strong><br>📰 Chrome DevTools introduced a new package called chrome-devtools-mcp, allowing coding agents to control and inspect a live Chrome browser.
+📰 Chrome DevTools推出了一个新包chrome-devtools-mcp，允许编码代理控制和检查实时Chrome浏览器。
+💡 This development enhances the capabilities of AI coding assistants by providing them with powerful tools for automation, debugging, and performance analysis.
+💡 这一发展增强了AI编码助手的能力，为它们提供强大的自动化、调试和性能分析工具。</div>
+<div class="tags"><span class="tag">#chrome-devtools</span><span class="tag">#mcp</span><span class="tag">#ai-agents</span><span class="tag">#debugging</span><span class="tag">#automation</span></div>
+<p><strong>Why Important:</strong> High-value tool bridging Chrome DevTools and AI coding agents via MCP, enabling advanced debugging and automation for developers.</p>
+</div>
+<div class="item" id="item-4">
+<div class="item-header">
+<h2 class="item-title"><a href="https://www.ithome.com/0/954/626.htm" target="_blank">出发！神舟二十三号乘组朱杨柱、张志远、黎家盈领命出征</a></h2>
+<span class="score score-medium">⭐ 7.5/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-24 12:23</div>
+<div class="summary"><strong>Summary:</strong><br>📰 The Shenzhou-23 crew, consisting of Zhu Yangzhu, Zhang Zhiyuan, and Li Jiaying, has departed for the launch site, with the spacecraft set to lift off at 23:08 today.
+📰 神舟二十三号乘组朱杨柱、张志远、黎家盈已出发前往发射场，飞船计划于今晚23时08分发射。
+💡 This mission marks the first crew composed of China's third and fourth batches of astronauts, including the first female payload specialist from Hong Kong, highlighting the expansion of China's space program and its inclusion of港澳地区.
+💡 此次任务是首次由我国第三批和第四批航天员组成的乘组，其中包括来自香港的首位女性载荷专家，标志着中国航天计划的扩展和对港澳地区的包容。</div>
+<div class="tags"><span class="tag">#space-exploration</span><span class="tag">#china-space-program</span><span class="tag">#shenzhou-23</span><span class="tag">#astronauts</span></div>
+<p><strong>Why Important:</strong> Significant milestone for China's space program with first mixed-generation crew and Hong Kong female payload specialist, but routine mission announcement</p>
+</div>
+<div class="item" id="item-5">
+<div class="item-header">
+<h2 class="item-title"><a href="https://arstechnica.com/gadgets/2026/04/microsoft-open-sources-the-earliest-dos-source-code-discovered-to-date/" target="_blank">Microsoft open-sources "the earliest DOS source code discovered to date"</a></h2>
+<span class="score score-medium">⭐ 7.5/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> hackernews | <strong>Published:</strong> 2026-05-24 01:21 | <strong>Author:</strong> DamnInteresting | <strong>Comments:</strong> 105</div>
+<div class="summary"><strong>Summary:</strong><br>📰 Microsoft has open-sourced the earliest known DOS source code, making it available for public access.
+📰 微软已将已知最早的DOS源代码开源，供公众访问。
+💡 This release is significant as it preserves an important part of computing history and encourages further exploration and development in retro computing.
+💡 这一发布具有重要意义，因为它保存了计算机历史的重要部分，并鼓励对复古计算的进一步探索和发展。</div>
+<div class="tags"><span class="tag">#open-source</span><span class="tag">#microsoft</span><span class="tag">#dos</span><span class="tag">#history</span><span class="tag">#retrocomputing</span></div>
+<p><strong>Why Important:</strong> Significant historical release with high community interest, but limited practical impact on current technology</p>
+</div>
+<div class="item" id="item-6">
+<div class="item-header">
+<h2 class="item-title"><a href="https://github.com/janestreet/magic-trace" target="_blank">janestreet/magic-trace</a></h2>
+<span class="score score-medium">⭐ 7.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-24 14:43</div>
+<div class="summary"><strong>Summary:</strong><br>📰 Jane Street released magic-trace, a high-resolution tracing tool that captures every function call with ~40ns resolution and renders a timeline of call stacks for debugging production performance issues.
+📰 Jane Street发布了magic-trace，一款高分辨率追踪工具，能以约40纳秒的精度捕获每个函数调用，并渲染调用栈时间线，用于调试生产环境中的性能问题。
+💡 magic-trace enables developers to diagnose slow requests in production without application changes, offering a detailed history of execution before crashes rather than just a final stack trace, which is critical for optimizing complex, high-performance systems.
+💡 magic-trace使开发者无需修改应用程序即可诊断生产环境中的慢请求，提供崩溃前的详细执行历史而非仅最终堆栈跟踪，这对优化复杂高性能系统至关重要。</div>
+<div class="tags"><span class="tag">#performance</span><span class="tag">#debugging</span><span class="tag">#tracing</span><span class="tag">#linux</span></div>
+<p><strong>Why Important:</strong> High-value tool for performance debugging with low overhead and no code changes, but not a paradigm shift</p>
+</div>
+<div class="item" id="item-7">
+<div class="item-header">
+<h2 class="item-title"><a href="https://www.ithome.com/0/954/638.htm" target="_blank">“死了么”App 被“收编”：改名“在么在么”，用于独居、空巢老人监测</a></h2>
+<span class="score score-medium">⭐ 7.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-24 14:31</div>
+<div class="summary"><strong>Summary:</strong><br>📰 The app formerly known as 'Are You Dead?' has been rebranded to 'Are You There?' and is now focused on monitoring the safety of elderly individuals living alone.
+📰 之前名为“死了么”的应用程序已更名为“在么在么”，现在专注于监测独居老人的安全。
+💡 This initiative addresses the growing concern for the safety and well-being of elderly individuals living alone, providing a technological solution to enhance their security and peace of mind.
+💡 这一举措解决了独居老人的安全和福祉日益受到关注的问题，提供了一种技术解决方案，以增强他们的安全感和安心感。</div>
+<div class="tags"><span class="tag">#elderly-care</span><span class="tag">#health-tech</span><span class="tag">#social-innovation</span></div>
+<p><strong>Why Important:</strong> Innovative app addressing the safety concerns of elderly individuals, with potential for significant social impact.</p>
+</div>
+<div class="item" id="item-8">
+<div class="item-header">
+<h2 class="item-title"><a href="https://www.ithome.com/0/954/633.htm" target="_blank">中国移动机器人加速出海，4 月我国工业机器人出口量同比暴增 9 成</a></h2>
+<span class="score score-medium">⭐ 7.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-24 13:54</div>
+<div class="summary"><strong>Summary:</strong><br>📰 China's industrial robot exports surged by nearly 90% in April, with mobile robots showing strong competitiveness.
+📰 中国工业机器人在四月份的出口量同比暴增近90%，其中移动机器人展现出强大的竞争力。
+💡 This surge indicates a growing demand for automation in various sectors, positioning China as a key player in the global robotics market.
+💡 这一增长表明各个行业对自动化的需求日益增长，使中国成为全球机器人市场的重要参与者。</div>
+<div class="tags"><span class="tag">#industrial-robots</span><span class="tag">#export-growth</span><span class="tag">#automation</span><span class="tag">#China</span><span class="tag">#market-trends</span></div>
+<p><strong>Why Important:</strong> Significant growth in industrial robot exports indicates strong market demand and potential for global competitiveness.</p>
+</div>
+<div class="item" id="item-9">
+<div class="item-header">
+<h2 class="item-title"><a href="https://www.ithome.com/0/954/621.htm" target="_blank">我国加快制定全国一体化算力网技术标准，相关指导性技术文件已达 12 项</a></h2>
+<span class="score score-medium">⭐ 7.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> rss | <strong>Published:</strong> 2026-05-24 11:49</div>
+<div class="summary"><strong>Summary:</strong><br>📰 China is accelerating the development of national technical standards for an integrated computing power network, with 12 guiding technical documents already released covering monitoring, scheduling, and security.
+📰 我国正加快制定全国一体化算力网技术标准，相关指导性技术文件已达12项，涵盖算力监测调度、算电协同、安全保护等方面。
+💡 This initiative aims to unify China's fragmented computing resources into a national grid, enabling on-demand access to computing power similar to electricity, which is critical for AI, scientific research, and digital economy growth.
+💡 该举措旨在将我国分散的算力资源整合为全国性网络，实现算力像电力一样随取随用，对人工智能、科学研究和数字经济发展至关重要。</div>
+<div class="tags"><span class="tag">#computing-network</span><span class="tag">#policy</span><span class="tag">#infrastructure</span><span class="tag">#standards</span><span class="tag">#china</span></div>
+<p><strong>Why Important:</strong> High-value policy development for national computing infrastructure, with clear timelines and technical standards, but early-stage and lacking concrete implementation details.</p>
+</div>
+<div class="item" id="item-10">
+<div class="item-header">
+<h2 class="item-title"><a href="https://adaptivesupport.amd.com/s/question/0D5Pd00001YQLdMKAX/why-is-vivado-20261-dropping-linux-support-for-free-tier-?language=en_US" target="_blank">Why is Vivado 2026.1 dropping Linux support for free tier?</a></h2>
+<span class="score score-medium">⭐ 7.0/10</span>
+</div>
+<div class="meta"><strong>Source:</strong> hackernews | <strong>Published:</strong> 2026-05-24 04:14 | <strong>Author:</strong> zdw | <strong>Comments:</strong> 121</div>
+<div class="summary"><strong>Summary:</strong><br>📰 Xilinx's Vivado 2026.1 will drop Linux support for its free WebPACK tier, limiting free FPGA development to Windows only.
+📰 赛灵思的Vivado 2026.1将取消对免费WebPACK版本的Linux支持，免费FPGA开发将仅限于Windows平台。
+💡 This move restricts accessibility for hobbyists, students, and open-source developers who rely on Linux for FPGA design, potentially stifling innovation and widening the gap between free and paid tiers.
+💡 此举限制了依赖Linux进行FPGA设计的爱好者、学生和开源开发者的可及性，可能抑制创新，并扩大免费版与付费版之间的差距。</div>
+<div class="tags"><span class="tag">#Vivado</span><span class="tag">#Linux</span><span class="tag">#software-development</span><span class="tag">#accessibility</span></div>
+<p><strong>Why Important:</strong> The decision to drop Linux support affects many users and raises concerns about accessibility in development tools.</p>
+</div>
+</div>
+<div class="footer">
+    <p>Generated by NewsRader on 2026-05-23 14:42:28</p>
+    <p>This report was automatically generated using AI-powered analysis. 
+    Scores and summaries are provided for informational purposes.</p>
+</div>
+<div class="keyboard-hints" id="keyboardHints">
+    <strong>Keyboard Shortcuts:</strong><br>
+    <kbd>/</kbd> or <kbd>Ctrl+F</kbd> - Search<br>
+    <kbd>d</kbd> - Toggle dark mode<br>
+    <kbd>Esc</kbd> - Clear search<br>
+    <kbd>j</kbd> / <kbd>k</kbd> - Navigate items<br>
+    <kbd>Enter</kbd> - Open selected item<br>
+    <small style="color: var(--text-secondary);">Click anywhere to dismiss</small>
+</div>
+<script>
+// Theme toggle
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+}
+
+// Load saved theme
+const savedTheme = localStorage.getItem('theme') || 'light';
+document.documentElement.setAttribute('data-theme', savedTheme);
+
+// Search functionality
+const searchBox = document.getElementById('searchBox');
+const items = document.querySelectorAll('.item');
+
+searchBox.addEventListener('input', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    
+    items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (text.includes(searchTerm)) {
+            item.classList.remove('hidden');
+        } else {
+            item.classList.add('hidden');
+        }
+    });
+});
+
+function showAll() {
+    searchBox.value = '';
+    items.forEach(item => item.classList.remove('hidden'));
+}
+
+// Keyboard shortcuts
+let currentItemIndex = -1;
+
+document.addEventListener('keydown', function(e) {
+    // Focus search on / or Ctrl+F
+    if (e.key === '/' || (e.ctrlKey && e.key === 'f')) {
+        e.preventDefault();
+        searchBox.focus();
+        searchBox.select();
+    }
+    
+    // Toggle dark mode on 'd'
+    if (e.key === 'd' && document.activeElement !== searchBox) {
+        toggleTheme();
+    }
+    
+    // Clear search on Escape
+    if (e.key === 'Escape') {
+        showAll();
+        searchBox.blur();
+    }
+    
+    // Navigate with j/k
+    if (document.activeElement !== searchBox) {
+        if (e.key === 'j') {
+            e.preventDefault();
+            navigateItems(1);
+        } else if (e.key === 'k') {
+            e.preventDefault();
+            navigateItems(-1);
+        } else if (e.key === 'Enter' && currentItemIndex >= 0) {
+            const visibleItems = Array.from(items).filter(item => !item.classList.contains('hidden'));
+            if (currentItemIndex < visibleItems.length) {
+                const link = visibleItems[currentItemIndex].querySelector('.item-title a');
+                if (link) window.open(link.href, '_blank');
+            }
+        }
+    }
+});
+
+function navigateItems(direction) {
+    const visibleItems = Array.from(items).filter(item => !item.classList.contains('hidden'));
+    if (visibleItems.length === 0) return;
+    
+    currentItemIndex += direction;
+    
+    if (currentItemIndex < 0) currentItemIndex = 0;
+    if (currentItemIndex >= visibleItems.length) currentItemIndex = visibleItems.length - 1;
+    
+    // Scroll to item
+    visibleItems[currentItemIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    
+    // Highlight temporarily
+    visibleItems[currentItemIndex].style.boxShadow = '0 0 20px rgba(102, 126, 234, 0.8)';
+    setTimeout(() => {
+        visibleItems[currentItemIndex].style.boxShadow = '';
+    }, 1000);
+}
+
+// Hide keyboard hints after 5 seconds
+setTimeout(() => {
+    const hints = document.getElementById('keyboardHints');
+    if (hints) hints.style.opacity = '0.5';
+}, 5000);
+
+// Click to hide hints
+document.addEventListener('click', function() {
+    const hints = document.getElementById('keyboardHints');
+    if (hints && hints.style.opacity !== '0') {
+        hints.style.display = 'none';
+    }
+});
+</script>
+</body></html>

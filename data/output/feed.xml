@@ -1,0 +1,36 @@
+<rss xmlns:ns0="http://www.w3.org/2005/Atom" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:newsrader="https://github.com/yourusername/NewsRader" version="2.0">
+  <channel>
+    <title>NewsRader Daily Briefing</title>
+    <link>https://github.com/yourusername/NewsRader</link>
+    <description>AI-powered news aggregation and analysis</description>
+    <language>zh-cn</language>
+    <lastBuildDate>Tue, 26 May 2026 17:58:52 +0000</lastBuildDate>
+    <pubDate>Tue, 26 May 2026 17:58:52 +0000</pubDate>
+    <ns0:link href="https://github.com/yourusername/NewsRader/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>DuckDuckGo search saw 28% more visits after Google said people love AI mode</title>
+      <link>https://www.pcgamer.com/hardware/duckduckgos-ai-free-search-saw-nearly-28-percent-more-visits-in-the-week-following-googles-insistence-that-people-love-ai-mode/</link>
+      <guid isPermaLink="true">https://www.pcgamer.com/hardware/duckduckgos-ai-free-search-saw-nearly-28-percent-more-visits-in-the-week-following-googles-insistence-that-people-love-ai-mode/</guid>
+      <author>HelloUsername</author>
+      <pubDate>Wed, 27 May 2026 16:28:41 +0000</pubDate>
+      <newsrader:score>10.0/10</newsrader:score>
+    </item>
+    <item>
+      <title>InvokeAI 6.13 just released, its largest community-driven release ever. Adds full support for Anima &amp;amp; Qwen Image, support for API models (like GPT Image), support for Prompt Expansion &amp;amp; Image To Prompt, lasso &amp;amp; polygon tools, overhauled docs website and more</title>
+      <link>https://www.reddit.com/r/StableDiffusion/comments/1tp7e6w/invokeai_613_just_released_its_largest/</link>
+      <guid isPermaLink="true">https://www.reddit.com/r/StableDiffusion/comments/1tp7e6w/invokeai_613_just_released_its_largest/</guid>
+      <description>&lt;![CDATA[📰 InvokeAI 6.13, the largest community-driven release, adds full support for Anima and Qwen Image, API model integration, prompt expansion, lasso and polygon tools, and an overhauled documentation site.
+📰 InvokeAI 6.13 作为最大的社区驱动版本发布，新增了对 Anima 和 Qwen Image 的全面支持、API 模型集成、提示扩展、套索和多边形工具，并彻底改版了文档网站。
+💡 This release demonstrates the resilience of open-source AI tools after losing commercial backing, proving that community volunteers can sustain and enhance a complex image-generation platform with cutting-edge features like API model support and advanced canvas tools.
+💡 此次发布展示了开源AI工具在失去商业支持后的韧性，证明社区志愿者能够维持并增强一个复杂的图像生成平台，加入API模型支持和高级画布工具等前沿功能。]]&gt;</description>
+      <author>_BreakingGood_</author>
+      <pubDate>Wed, 27 May 2026 14:33:30 +0000</pubDate>
+      <category>InvokeAI</category>
+      <category>image-generation</category>
+      <category>community-driven</category>
+      <category>API</category>
+      <category>open-source</category>
+      <newsrader:score>8.0/10</newsrader:score>
+    </item>
+  </channel>
+</rss>
